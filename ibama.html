@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IBAMA e a Proteção das Aves | Ornitopedia</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Estilos exclusivos desta página */
+
+        /* Alinhamento do cabeçalho */
+       .site-header > .container {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 28px;
+          width: 100%;
+       }
+
+      .site-header .brand {
+         flex-shrink: 0;
+        }
+
+      .site-header .nav-area {
+        margin-left: auto;
+}
+
+@media (max-width: 820px) {
+    .site-header > .container {
+        flex-wrap: wrap;
+    }
+
+    .site-header .nav-area {
+        margin-left: 0;
+    }
+}
+        .ibama-content {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .ibama-content .intro-text {
+          text-align: center;
+          line-height: 1.8;
+          margin: 0 auto 35px;
+          max-width: 950px;
+          width: 100%;
+        }
+
+        .ibama-section {
+            margin: 45px 0;
+        }
+
+        .ibama-section > h2 {
+            color: var(--green-dark);
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .ibama-section > .section-intro {
+            text-align: center;
+            color: var(--muted);
+            max-width: 850px;
+            margin: 0 auto 28px;
+            line-height: 1.8;
+        }
+
+        .ibama-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .ibama-card {
+            background: #fff;
+            border: 1px solid #e5e1d6;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 13px rgba(32, 62, 50, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ibama-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(32, 62, 50, 0.13);
+        }
+
+        .ibama-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ibama-card-body {
+            padding: 22px;
+        }
+
+        .ibama-card-body h3 {
+            color: var(--green-dark);
+            font-family: Georgia, serif;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 0 0 15px;
+        }
+
+        .ibama-card-body p {
+            color: var(--ink);
+            line-height: 1.75;
+            margin-bottom: 12px;
+        }
+
+        .ibama-highlight {
+            background: var(--cream);
+            border-left: 5px solid var(--green);
+            border-radius: 12px;
+            padding: 25px 28px;
+            margin: 35px 0;
+        }
+
+        .ibama-highlight h2 {
+            color: var(--green-dark);
+            font-family: Georgia, serif;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .ibama-highlight p {
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .ibama-highlight ul {
+            padding-left: 24px;
+            line-height: 1.9;
+        }
+
+        .ibama-note {
+            background: #edf2e9;
+            border: 1px solid #d6e1d0;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .ibama-note strong {
+            color: var(--green-dark);
+        }
+
+        .ibama-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .ibama-links a {
+            display: block;
+            background: #fff;
+            border: 1px solid #d9dfd3;
+            border-radius: 10px;
+            padding: 16px 18px;
+            color: var(--green-dark);
+            text-decoration: none;
+            font-weight: bold;
+            line-height: 1.5;
+            transition: background 0.2s ease;
+        }
+
+        .ibama-links a:hover {
+            background: #edf2e9;
+        }
+
+        .ibama-links a span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+
+        .ibama-closing {
+            text-align: center;
+            background: var(--green-dark);
+            color: #fff;
+            padding: 35px 25px;
+            border-radius: 15px;
+            margin: 45px 0 25px;
+        }
+
+        .ibama-closing h2 {
+            font-family: Georgia, serif;
+            font-size: 1.8rem;
+            margin: 0 0 15px;
+        }
+
+        .ibama-closing p {
+            line-height: 1.8;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .ibama-source {
+            color: var(--muted);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .ibama-source a {
+            color: var(--green-dark);
+        }
+
+        @media (max-width: 900px) {
+            .ibama-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .ibama-grid,
+            .ibama-links {
+                grid-template-columns: 1fr;
+            }
+
+            .ibama-section > h2 {
+                font-size: 1.6rem;
+            }
+
+            .ibama-card img {
+                height: 210px;
+            }
+
+            .ibama-highlight {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <span>Ornitopedia</span>
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+            <label for="menu-toggle" class="menu-toggle" aria-label="Abrir menu">
+                ☰
+            </label>
+
+            <div class="nav-area">
+                <nav class="main-nav">
+                    <a href="index.html">Início</a>
+                    <a href="guia-de-aves.html">Guia Ornitológico</a>
+                    <a href="manejo.html">Manejo</a>
+                    <a href="ornitologia.htm">Ornitologia</a>
+                    <a href="silvatres.html">Aves Silvestres</a>
+                    <a href="exoticos.html">Aves Exóticas</a>
+                    <a href="legislacao.html">Legislação</a>
+                    <a href="ibama.html" aria-current="page">IBAMA</a>
+                    <a href="collection.html">Histórias de Criadores</a>
+                    <a href="sobre.html">Sobre</a>
+                    <a href="contato.html">Contato</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+
+        <section class="page-banner">
+            <h1>IBAMA e a Proteção das Aves</h1>
+            <p>
+                Conheça o papel do Instituto Brasileiro do Meio Ambiente
+                na conservação da fauna silvestre e na proteção da
+                biodiversidade brasileira.
+            </p>
+        </section>
+
+        <section class="content ibama-content">
+
+            <div class="intro-text">
+                <p>
+                    O Brasil possui uma das maiores diversidades de aves do
+                    planeta. Proteger essa riqueza natural exige fiscalização,
+                    educação ambiental, responsabilidade e participação da
+                    sociedade.
+                </p>
+
+                <p>
+                    Nesse trabalho, o <strong>IBAMA</strong> exerce uma função
+                    importante na proteção do meio ambiente, na fiscalização
+                    ambiental e no acompanhamento de atividades relacionadas
+                    à fauna silvestre.
+                </p>
+            </div>
+
+            <section class="ibama-section">
+                <h2>Conhecendo o IBAMA</h2>
+
+                <p class="section-intro">
+                    Criado em 1989, o Instituto Brasileiro do Meio Ambiente e
+                    dos Recursos Naturais Renováveis é uma autarquia federal
+                    vinculada ao Ministério do Meio Ambiente e Mudança do Clima.
+                    Sua atuação envolve a proteção ambiental e o uso sustentável
+                    dos recursos naturais.
+                </p>
+
+                <div class="ibama-grid">
+
+                    <article class="ibama-card">
+                        <img
+                            src="img/ibama-institucional.png"
+                            alt="Representação institucional do IBAMA">
+
+                        <div class="ibama-card-body">
+                            <h3>1. Conhecendo o Instituto</h3>
+
+                            <p>
+                                O IBAMA atua na execução de políticas ambientais
+                                federais, contribuindo para a preservação da
+                                natureza, o controle ambiental e a conservação
+                                da biodiversidade.
+                            </p>
+
+                            <p>
+                                Seu trabalho envolve ações de fiscalização,
+                                monitoramento, licenciamento ambiental federal
+                                e proteção dos recursos naturais, conforme
+                                suas atribuições legais.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ibama-card">
+                        <img
+                            src="img/protecao-fauna-silvestre.png"
+                            alt="Ave silvestre representando a proteção da fauna">
+
+                        <div class="ibama-card-body">
+                            <h3>2. Proteção da Fauna Silvestre</h3>
+
+                            <p>
+                                A fauna silvestre faz parte do patrimônio
+                                natural brasileiro. A proteção das aves
+                                contribui para o equilíbrio dos ecossistemas,
+                                a dispersão de sementes e o controle de
+                                populações de insetos.
+                            </p>
+
+                            <p>
+                                O IBAMA participa de ações de conservação e
+                                combate a práticas ilegais, como captura,
+                                transporte e comércio de animais silvestres
+                                sem autorização.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ibama-card">
+                        <img
+                            src="img/criacao-passeriformes.png"
+                            alt="Pássaro passeriforme em ambiente de criação">
+
+                        <div class="ibama-card-body">
+                            <h3>3. Criação de Passeriformes</h3>
+
+                            <p>
+                                A criação amadora de passeriformes nativos
+                                precisa respeitar as normas ambientais.
+                                O criador deve manter seus registros
+                                regularizados, observar as regras de manejo
+                                e cumprir as exigências legais.
+                            </p>
+
+                            <p>
+                                A autorização de novos criadores amadores é
+                                atribuição dos órgãos estaduais de meio
+                                ambiente. O IBAMA continua responsável pela
+                                gestão nacional do SisPass e por orientações
+                                gerais relacionadas ao sistema.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ibama-card">
+                        <img
+                            src="img/sispass-ctf.png"
+                            alt="Computador representando os sistemas de cadastro ambiental">
+
+                        <div class="ibama-card-body">
+                            <h3>4. SisPass e CTF</h3>
+
+                            <p>
+                                O <strong>SisPass</strong> é o Sistema de
+                                Controle e Monitoramento da Atividade de
+                                Criação Amadora de Pássaros. Ele permite
+                                registrar e acompanhar informações sobre
+                                a atividade, incluindo manejo e movimentação
+                                das aves.
+                            </p>
+
+                            <p>
+                                O <strong>CTF</strong>, ou Cadastro Técnico
+                                Federal, reúne informações de pessoas físicas
+                                e jurídicas que exercem atividades sujeitas
+                                ao controle ambiental, conforme as regras
+                                aplicáveis.
+                            </p>
+
+                            <p>
+                                São instrumentos diferentes, mas importantes
+                                para a organização e o controle ambiental.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ibama-card">
+                        <img
+                            src="img/resgate-cetas.png"
+                            alt="Ave silvestre recebendo cuidados em centro de recuperação">
+
+                        <div class="ibama-card-body">
+                            <h3>5. Resgate e Recuperação de Animais</h3>
+
+                            <p>
+                                Os Centros de Triagem de Animais Silvestres
+                                (CETAS) recebem animais provenientes de
+                                resgates, apreensões e entregas voluntárias.
+                            </p>
+
+                            <p>
+                                Nesses centros, os animais podem passar por
+                                identificação, avaliação, tratamento,
+                                recuperação e reabilitação.
+                            </p>
+
+                            <p>
+                                Quando apresentam condições adequadas,
+                                podem ser destinados à soltura. Quando isso
+                                não é possível, recebem outra destinação
+                                prevista nas normas ambientais.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ibama-card">
+                        <img
+                            src="img/fiscalizacao-ambiental.png"
+                            alt="Veículo representando uma ação de fiscalização ambiental">
+
+                        <div class="ibama-card-body">
+                            <h3>6. Fiscalização Ambiental</h3>
+
+                            <p>
+                                A fiscalização é fundamental para combater
+                                crimes ambientais, como tráfico de animais,
+                                captura ilegal, maus-tratos e manutenção
+                                irregular de espécies silvestres.
+                            </p>
+
+                            <p>
+                                O IBAMA exerce poder de polícia ambiental
+                                dentro de suas atribuições legais, podendo
+                                realizar operações, aplicar sanções
+                                administrativas e atuar em cooperação com
+                                outros órgãos de fiscalização.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="ibama-highlight">
+                <h2>O IBAMA e o Criador Amador de Passeriformes</h2>
+
+                <p>
+                    Para quem deseja criar aves nativas de forma amadora,
+                    é importante conhecer as responsabilidades dos órgãos
+                    ambientais e manter toda a documentação em situação
+                    regular.
+                </p>
+
+                <p>
+                    Com a Lei Complementar nº 140/2011, a competência para
+                    autorizar novos criadores amadores de passeriformes
+                    passou aos órgãos estaduais de meio ambiente, conforme
+                    as atribuições estabelecidas na legislação.
+                </p>
+
+                <p>
+                    O IBAMA permanece responsável pela gestão do SisPass
+                    em âmbito nacional, enquanto os órgãos estaduais
+                    realizam a autorização e a gestão da atividade em
+                    suas respectivas unidades federativas.
+                </p>
+
+                <ul>
+                    <li>Manter os registros e as licenças exigidos em dia.</li>
+                    <li>Identificar corretamente as aves e suas anilhas.</li>
+                    <li>Respeitar as regras de reprodução, manejo e transporte.</li>
+                    <li>Não capturar aves da natureza sem autorização legal.</li>
+                    <li>Consultar o órgão ambiental competente em caso de dúvidas.</li>
+                </ul>
+            </section>
+
+            <section class="ibama-section">
+                <h2>O Papel do Cidadão na Conservação</h2>
+
+                <p class="section-intro">
+                    A proteção das aves não depende somente dos órgãos
+                    ambientais. Cada pessoa pode contribuir para preservar
+                    a fauna e combater práticas que ameaçam a vida silvestre.
+                </p>
+
+                <div class="ibama-note">
+                    <p>
+                        <strong>Não capture aves na natureza:</strong>
+                        observar um pássaro livre em seu habitat é uma
+                        experiência que deve ser valorizada e respeitada.
+                    </p>
+
+                    <p>
+                        <strong>Não compre animais de origem desconhecida:</strong>
+                        procure sempre verificar a procedência e a documentação
+                        exigida para a espécie.
+                    </p>
+
+                    <p>
+                        <strong>Denuncie crimes ambientais:</strong>
+                        situações de captura, comércio ilegal ou maus-tratos
+                        devem ser comunicadas aos órgãos ambientais competentes.
+                    </p>
+
+                    <p>
+                        <strong>Valorize a educação ambiental:</strong>
+                        compartilhar conhecimento ajuda a formar uma sociedade
+                        mais consciente e comprometida com a conservação.
+                    </p>
+                </div>
+            </section>
+
+            <section class="ibama-section">
+                <h2>Saiba Mais: Fontes Oficiais</h2>
+
+                <p class="section-intro">
+                    Para conhecer as orientações, os serviços e as informações
+                    atualizadas, consulte diretamente os canais oficiais.
+                </p>
+
+                <div class="ibama-links">
+
+                    <a href="https://www.gov.br/ibama/pt-br"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Portal oficial do IBAMA
+                        <span>Informações institucionais e serviços ambientais.</span>
+                    </a>
+
+                    <a href="https://www.gov.br/ibama/pt-br/assuntos/biodiversidade/fauna-silvestre/passaros-silvestres"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Criação amadora de passeriformes
+                        <span>Orientações oficiais sobre o SisPass e os criadores.</span>
+                    </a>
+
+                    <a href="https://www.gov.br/ibama/pt-br/composicao/quem-e-quem/centros/cetas"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Centros de Triagem (CETAS)
+                        <span>Conheça o trabalho de recebimento e recuperação de animais.</span>
+                    </a>
+
+                    <a href="https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ctf-app"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Cadastro Técnico Federal (CTF/APP)
+                        <span>Informações sobre cadastro e controle ambiental.</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <div class="ibama-closing">
+                <h2>Preservar é um compromisso de todos!</h2>
+
+                <p>
+                    As aves fazem parte da riqueza natural do Brasil.
+                    Conhecer as leis, respeitar a fauna silvestre e agir
+                    com responsabilidade são atitudes essenciais para
+                    garantir que as próximas gerações também possam
+                    apreciar a beleza e o canto dos nossos pássaros.
+                </p>
+            </div>
+
+            <p class="ibama-source">
+                Conteúdo educativo elaborado para a Ornitopedia.
+                Informações institucionais e legais consultadas nos canais
+                oficiais do Governo Federal e do IBAMA.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Ornitopedia · Conhecer, respeitar e preservar as aves.
+        </p>
+    </footer>
+
+</body>
+</html>

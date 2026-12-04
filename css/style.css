@@ -1,0 +1,203 @@
+/* Ornitopedia — estilos compartilhados */
+:root {
+  --green: #536f52;
+  --green-dark: #203e32;
+  --sage: #a9b99c;
+  --brown: #805f49;
+  --cream: #f5eddb;
+  --paper: #fbfaf7;
+  --ink: #27241f;
+  --muted: #655f55;
+  --content: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+a { color: inherit; }
+img { max-width: 100%; }
+
+.site-header {
+  min-height: 108px;
+  padding: 18px clamp(22px, 6.4vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: var(--paper);
+  position: relative;
+  z-index: 10;
+}
+.brand {
+  color: var(--green);
+  font: 700 clamp(27px, 3vw, 35px) Georgia, "Times New Roman", serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-area { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); }
+.main-nav { display: flex; align-items: center; gap: clamp(16px, 2.1vw, 29px); }
+.main-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--green); }
+.nav-icons {
+  border-left: 1px solid #9ba494;
+  padding-left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.icon-btn {
+  width: 25px; height: 30px; padding: 0;
+  border: 0; background: transparent; color: #302b25;
+  display: inline-grid; place-items: center; cursor: pointer;
+}
+.icon-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.cart { background: var(--green); color: white; width: 34px; height: 36px; border-radius: 4px; }
+.menu-checkbox {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.menu-toggle { display: none; }
+.menu-toggle span {
+  display: block; width: 27px; height: 2px; margin: 5px 0;
+  background: currentColor; transition: transform .2s, opacity .2s;
+}
+.menu-checkbox:focus-visible + .menu-toggle { outline: 2px solid var(--green); outline-offset: 5px; }
+.hero {
+  min-height: 575px;
+  height: min(75vw, 680px);
+  max-height: 700px;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream) url("../assets/image_1.png") center / cover no-repeat;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(60%, 660px);
+  padding-top: clamp(62px, 8vw, 78px);
+  margin-left: clamp(32px, 6.3vw, 68px);
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+.hero h1 {
+  color: var(--green);
+  font-size: clamp(48px, 7.2vw, 76px);
+  line-height: 1.05;
+  margin: 0 0 12px;
+  letter-spacing: -2px;
+}
+.hero-subtitle {
+  font-size: clamp(18px, 2.55vw, 27px);
+  line-height: 1.55;
+  max-width: 520px;
+  margin: 0 0 23px;
+}
+.bird-cards { display: flex; gap: 17px; margin: 0 0 25px; }
+.bird-card {
+  width: clamp(105px, 14vw, 145px);
+  height: clamp(145px, 18vw, 180px);
+  object-fit: cover;
+  border: 4px solid #86684f;
+  border-radius: 27px;
+}
+.hero-bottom { display: flex; align-items: center; gap: 18px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 12px 22px; border: 0; border-radius: 40px;
+  background: var(--sage); color: white; text-decoration: none;
+  font: 700 16px Georgia, "Times New Roman", serif; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.button:hover { background: var(--green); transform: translateY(-2px); }
+.hero-support { max-width: 345px; margin: 0; font-size: 16px; line-height: 1.5; }
+.hero-parrot {
+  position: absolute; z-index: 1; width: clamp(230px, 34vw, 360px);
+  right: clamp(18px, 6vw, 66px); bottom: 18px; object-fit: contain;
+}
+.scrollbar { height: 70px; display: grid; place-items: center; background: var(--brown); color: white; }
+.scrollbar a { color: white; text-decoration: none; font-size: 27px; }
+.page-banner {
+  padding: 68px 24px 58px;
+  text-align: center;
+  background: var(--cream) url("../assets/image_1.png") center / cover no-repeat;
+}
+.page-banner h1 { color: var(--green); font-size: clamp(40px, 6vw, 60px); margin: 0 0 12px; }
+.page-banner p { max-width: 720px; margin: 0 auto; font-size: 18px; line-height: 1.65; }
+.content { width: min(calc(100% - 44px), var(--content)); margin: 0 auto; padding: 56px 0 72px; }
+.content h2 { color: var(--green); font-size: 32px; margin: 0 0 14px; }
+.content p { line-height: 1.7; color: var(--muted); }
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
+.info-card {
+  overflow: hidden; border-radius: 18px; background: white;
+  border: 1px solid #e7e0d3; box-shadow: 0 8px 24px #3327190b;
+}
+.info-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.info-card-body { padding: 20px; }
+.info-card h3 { color: var(--green); font-size: 23px; margin: 0 0 8px; }
+.info-card p { margin: 0; }
+.site-footer { padding: 28px 22px; text-align: center; color: #f8f5ec; background: var(--green-dark); font-size: 14px; }
+.site-footer a { color: white; }
+@media (max-width: 820px) {
+  .site-header { min-height: 86px; }
+  .menu-toggle { display: inline-block; border: 0; background: transparent; cursor: pointer; color: var(--green-dark); padding: 4px; }
+  .nav-area { display: none; position: absolute; top: 86px; left: 0; right: 0; padding: 22px 28px; background: var(--paper); box-shadow: 0 8px 14px #00000012; align-items: flex-start; }
+  .menu-checkbox:checked ~ .nav-area { display: flex; flex-direction: column; }
+  .main-nav { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .nav-icons { border-left: 0; border-top: 1px solid #aab3a3; padding: 15px 0 0; }
+  .hero { height: auto; min-height: 690px; }
+  .hero-content { width: calc(100% - 48px); margin-left: 24px; padding-top: 48px; }
+  .hero-parrot { width: 235px; right: 0; bottom: 8px; opacity: .95; }
+  .hero-support { max-width: 260px; }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .hero { min-height: 750px; }
+  .hero h1 { font-size: 51px; }
+  .hero-subtitle { max-width: 350px; font-size: 19px; }
+  .bird-cards { gap: 9px; }
+  .bird-card { width: calc((100vw - 66px) / 3); height: 137px; border-radius: 20px; border-width: 3px; }
+  .hero-bottom { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .hero-parrot { width: 210px; right: 4px; bottom: 0; }
+  .card-grid { grid-template-columns: 1fr; }
+  .page-banner { padding: 52px 22px 44px; }
+  .content { padding: 40px 0 56px; }
+}
+
+/* Atalhos de conteúdo da página inicial */
+.eyebrow { color: var(--brown); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.section-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 28px 0 34px; }
+.section-link { display: flex; flex-direction: column; gap: 8px; min-height: 120px; padding: 18px; border: 1px solid #e7e0d3; border-radius: 14px; background: white; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.section-link:hover { transform: translateY(-3px); box-shadow: 0 8px 22px #33271912; }
+.section-link strong { color: var(--green); font: 700 19px Georgia, "Times New Roman", serif; }
+.section-link span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+@media (max-width: 820px) { .section-links { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .section-links { grid-template-columns: 1fr; } }
+
+/* Página Aves Exóticas */
+.exotic-content { padding-top: 48px; }
+.intro-text { max-width: 820px; margin-bottom: 30px; }
+.exotic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.exotic-card { overflow: hidden; border: 1px solid #e7e0d3; border-radius: 18px; background: white; box-shadow: 0 8px 24px #3327190b; }
+.exotic-card figure { margin: 0; background: var(--cream); }
+.exotic-card figure img { display: block; width: 100%; height: 280px; object-fit: contain; padding: 14px; }
+.exotic-card figcaption { padding: 8px 18px 12px; color: var(--muted); background: #faf7ef; font-size: 12px; }
+.exotic-card-body { padding: 20px 22px 22px; }
+.exotic-card h3 { margin: 0 0 10px; color: var(--green); font-size: 26px; }
+.exotic-card p { margin: 0 0 14px; }
+.exotic-card .photo-reference { margin: 0; color: #756d61; font-size: 13px; line-height: 1.55; }
+.exotic-card code, .source-note code { padding: 2px 5px; border-radius: 4px; background: #f1eadc; font-size: .9em; overflow-wrap: anywhere; }
+.source-note { margin-top: 34px; padding: 18px 20px; border-left: 4px solid var(--sage); background: #f7f2e7; color: var(--muted); line-height: 1.6; }
+@media (max-width: 820px) { .exotic-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .exotic-card figure img { height: 230px; } .exotic-card-body { padding: 18px; } }
